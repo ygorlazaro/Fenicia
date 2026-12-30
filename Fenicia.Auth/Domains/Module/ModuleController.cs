@@ -1,7 +1,7 @@
 using System.Net.Mime;
 using Fenicia.Auth.Domains.Module.Interfaces;
 using Fenicia.Common;
-using Fenicia.Common.DTOs.Auth.Module;
+using Fenicia.Common.DTOs.Auth.Modules;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

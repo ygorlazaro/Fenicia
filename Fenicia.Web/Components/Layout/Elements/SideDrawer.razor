@@ -1,3 +1,5 @@
+@using Microsoft.AspNetCore.Components
+
 <MudDrawer @bind-Open="Open" Anchor="Anchor.Left" Variant="DrawerVariant.Temporary"
            Breakpoint="Breakpoint.Md">
     <MudNavMenu>
@@ -44,3 +46,14 @@
         }
     </MudNavMenu>
 </MudDrawer>
+
+@code {
+    [Parameter]
+    public bool Open { get; set; }
+
+    [Parameter]
+    public EventCallback<bool> OpenChanged { get; set; }
+
+    [Parameter]
+    public bool IsLoggedIn { get; set; }
+}

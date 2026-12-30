@@ -7,6 +7,8 @@
 @using Fenicia.Web.Components.Pages.Basic.Elementary
 @using Fenicia.Common.Enums.Auth
 @using Fenicia.Common.Enums.Basic
+@using Fenicia.Common.DTOs.Basic.Customer
+@using Fenicia.Common.DTOs.Basic.Employee
 
 <PageTitle>Pedidos - Fenicia</PageTitle>
 
@@ -33,8 +35,10 @@
                                CartPaymentMethod="CartPaymentMethod" CartStatus="CartStatus" CartDiscount="cartDiscount"
                                CartNotes="_cartNotes" Customers="customers" Employees="employees" RecentOrders="recentOrders"
                                IsSubmitting="isSubmitting" OnRemove="RemoveFromCart"
-                               OnUpdateQty="@((payload) => UpdateQty(payload.ProductId, payload.Qty))" OnIncrease="IncreaseQty"
-                               OnDecrease="DecreaseQty" OnFinalize="FinalizeSaleAsync" />
+                               OnUpdateQty="@((payload) => UpdateQty(payload.ProductId, payload.Qty))" 
+                               OnIncrease="IncreaseQty" 
+                               OnDecrease="DecreaseQty" 
+                               OnFinalize="FinalizeSaleAsync" />
             </MudItem>
         </MudGrid>
 
@@ -59,8 +63,8 @@
     private string search = string.Empty;
 
     private List<ProductResponse> products = [];
-    private List<OrderFormCustomerOption> customers = [];
-    private List<OrderFormEmployeeOption> employees = [];
+    private List<CustomerResponse> customers = [];
+    private List<EmployeeResponse> employees = [];
     private List<OrderResponse>? recentOrders;
 
     private readonly List<OrderFormCartItem> cart = [];
@@ -145,14 +149,14 @@
             if (customersResponse.IsSuccessStatusCode)
             {
                 var body = await customersResponse.Content.ReadAsStringAsync();
-                customers = JsonSerializer.Deserialize<List<OrderFormCustomerOption>>(body, JsonOptions) ?? [];
+                customers = JsonSerializer.Deserialize<List<CustomerResponse>>(body, JsonOptions) ?? [];
             }
 
             var employeesResponse = await client.GetAsync("datasource/employee");
             if (employeesResponse.IsSuccessStatusCode)
             {
                 var body = await employeesResponse.Content.ReadAsStringAsync();
-                employees = JsonSerializer.Deserialize<List<OrderFormEmployeeOption>>(body, JsonOptions) ?? [];
+                employees = JsonSerializer.Deserialize<List<EmployeeResponse>>(body, JsonOptions) ?? [];
             }
 
             var recentOrdersResponse = await client.GetAsync("order?page=1&perPage=5");

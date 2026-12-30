@@ -1,7 +1,7 @@
 using System.Net.Mime;
 using Fenicia.Common.API;
 using Fenicia.Common.Data;
-using Fenicia.Common.DTOs.SocialNetwork.Like;
+using Fenicia.Common.DTOs.SocialNetwork.Likes;
 using Fenicia.Module.SocialNetwork.Domains.Like.Interfaces;
 using Fenicia.Module.SocialNetwork.Domains.Profile.Interfaces;
 using Microsoft.AspNetCore.Authorization;

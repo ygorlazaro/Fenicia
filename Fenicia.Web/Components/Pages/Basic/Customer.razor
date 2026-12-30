@@ -1,6 +1,10 @@
 @page "/basic/customer"
 @rendermode InteractiveServer
-@using Fenicia.Web.Components.Pages.Basic.Elementary
+@inject IHttpClientFactory HttpClientFactory
+@inject IAuthStateService AuthState
+@inject ICompanyContextService CompanyContext
+@using Fenicia.Web.Components.Pages.Basic.Elements.Customer
+@using Fenicia.Web.Components.Shared
 
 <CrudPage TItem="CustomerResponse"
           PageTitle="Clientes"
@@ -33,3 +37,92 @@
         <CustomerForm Model="_edit" States="_states" />
     </EditModalBody>
 </CrudPage>
+
+@code {
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        PropertyNameCaseInsensitive = true
+    };
+
+    private List<StateOption> _states = new();
+    private CustomerFormModel _add = new();
+    private CustomerFormModel _edit = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadOptionsAsync();
+    }
+
+    private async Task LoadOptionsAsync()
+    {
+        try
+        {
+            var client = HttpClientFactory.CreateClient("FeniciaBasic");
+            var token = await CompanyContext.GetTokenAsync();
+            if (!string.IsNullOrEmpty(token))
+            {
+                client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+            }
+            var companyId = await CompanyContext.GetSelectedCompanyIdAsync();
+            if (companyId.HasValue)
+            {
+                client.DefaultRequestHeaders.Remove("CompanyId");
+                client.DefaultRequestHeaders.Add("CompanyId", companyId.Value.ToString());
+            }
+            var response = await client.GetAsync("datasource/state");
+            if (response.IsSuccessStatusCode)
+            {
+                var body = await response.Content.ReadAsStringAsync();
+                _states = JsonSerializer.Deserialize<List<StateOption>>(body, JsonOptions) ?? new();
+            }
+        }
+        catch
+        {
+            _states = new();
+        }
+    }
+
+    private void ResetForm() => _add = new CustomerFormModel();
+
+    private void LoadForm(CustomerResponse item)
+    {
+        _edit = item is null
+            ? new CustomerFormModel()
+            : new CustomerFormModel
+            {
+                Name = item.Name,
+                Email = item.Email,
+                PhoneNumber = item.PhoneNumber,
+                Document = item.Document,
+                Street = item.Address?.Street,
+                Number = item.Address?.Number,
+                Complement = item.Address?.Complement,
+                Neighborhood = item.Address?.Neighborhood,
+                ZipCode = item.Address?.ZipCode,
+                City = item.Address?.City,
+                StateId = item.Address?.StateId,
+                Country = item.Address?.Country
+            };
+    }
+
+    private object CreatePayload(CrudModalContext<CustomerResponse> ctx)
+    {
+        var model = ctx.IsAdd ? _add : _edit;
+        return new
+        {
+            Id = ctx.IsAdd ? Guid.NewGuid() : ctx.Id,
+            Name = model.Name ?? string.Empty,
+            Email = model.Email,
+            PhoneNumber = model.PhoneNumber,
+            Document = model.Document,
+            Street = model.Street,
+            Number = model.Number,
+            Complement = model.Complement,
+            Neighborhood = model.Neighborhood,
+            ZipCode = model.ZipCode,
+            City = model.City,
+            StateId = model.StateId,
+            Country = model.Country
+        };
+    }
+}

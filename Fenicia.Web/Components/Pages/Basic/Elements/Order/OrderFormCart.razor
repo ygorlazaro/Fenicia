@@ -36,13 +36,13 @@
     public bool CanFinalize { get; set; }
 
     [Parameter]
-    public EventCallback OnIncrease { get; set; }
+    public EventCallback<Guid> OnIncrease { get; set; }
 
     [Parameter]
-    public EventCallback OnDecrease { get; set; }
+    public EventCallback<Guid> OnDecrease { get; set; }
 
     [Parameter]
-    public EventCallback OnRemove { get; set; }
+    public EventCallback<Guid> OnRemove { get; set; }
 
     [Parameter]
     public EventCallback<OrderFormCartUpdatePayload> OnUpdateQty { get; set; }

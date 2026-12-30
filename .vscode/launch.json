@@ -38,7 +38,7 @@
     "configurations": [
         {
             "args": [
-                "${workspaceFolder}/Src/APIs/Fenicia.Auth/bin/Debug/net10.0/Fenicia.Auth.dll",
+                "${workspaceFolder}/Src/APIs/Fenicia.Auth/bin/Debug/net11.0/Fenicia.Auth.dll",
                 "--urls",
                 "http://localhost:5000"
             ],
@@ -54,7 +54,7 @@
         },
         {
             "args": [
-                "${workspaceFolder}/Src/APIs/Fenicia.Web/bin/Debug/net10.0/Fenicia.Web.dll",
+                "${workspaceFolder}/Src/APIs/Fenicia.Web/bin/Debug/net11.0/Fenicia.Web.dll",
                 "--urls",
                 "http://localhost:5104"
             ],
@@ -70,7 +70,7 @@
         },
         {
             "args": [
-                "${workspaceFolder}/Src/APIs/Fenicia.Module.Basic/bin/Debug/net10.0/Fenicia.Module.Basic.dll",
+                "${workspaceFolder}/Src/APIs/Fenicia.Module.Basic/bin/Debug/net11.0/Fenicia.Module.Basic.dll",
                 "--urls",
                 "http://localhost:5083"
             ],
@@ -86,7 +86,7 @@
         },
         {
             "args": [
-                "${workspaceFolder}/Src/APIs/Fenicia.Module.Projects/bin/Debug/net10.0/Fenicia.Module.Projects.dll",
+                "${workspaceFolder}/Src/APIs/Fenicia.Module.Projects/bin/Debug/net11.0/Fenicia.Module.Projects.dll",
                 "--urls",
                 "http://localhost:5144"
             ],
@@ -102,7 +102,7 @@
         },
         {
             "args": [
-                "${workspaceFolder}/Src/APIs/Fenicia.Module.Accounting/bin/Debug/net10.0/Fenicia.Module.Accounting.dll",
+                "${workspaceFolder}/Src/APIs/Fenicia.Module.Accounting/bin/Debug/net11.0/Fenicia.Module.Accounting.dll",
                 "--urls",
                 "http://localhost:5010"
             ],
@@ -118,7 +118,7 @@
         },
         {
             "args": [
-                "${workspaceFolder}/Src/APIs/Fenicia.Module.Contracts/bin/Debug/net10.0/Fenicia.Module.Contracts.dll",
+                "${workspaceFolder}/Src/APIs/Fenicia.Module.Contracts/bin/Debug/net11.0/Fenicia.Module.Contracts.dll",
                 "--urls",
                 "http://localhost:5012"
             ],
@@ -134,7 +134,7 @@
         },
         {
             "args": [
-                "${workspaceFolder}/Src/APIs/Fenicia.Module.CustomerSupport/bin/Debug/net10.0/Fenicia.Module.CustomerSupport.dll",
+                "${workspaceFolder}/Src/APIs/Fenicia.Module.CustomerSupport/bin/Debug/net11.0/Fenicia.Module.CustomerSupport.dll",
                 "--urls",
                 "http://localhost:5014"
             ],
@@ -150,7 +150,7 @@
         },
         {
             "args": [
-                "${workspaceFolder}/Src/APIs/Fenicia.Module.Ecommerce/bin/Debug/net10.0/Fenicia.Module.Ecommerce.dll",
+                "${workspaceFolder}/Src/APIs/Fenicia.Module.Ecommerce/bin/Debug/net11.0/Fenicia.Module.Ecommerce.dll",
                 "--urls",
                 "http://localhost:5016"
             ],
@@ -166,7 +166,7 @@
         },
         {
             "args": [
-                "${workspaceFolder}/Src/APIs/Fenicia.Module.HR/bin/Debug/net10.0/Fenicia.Module.HR.dll",
+                "${workspaceFolder}/Src/APIs/Fenicia.Module.HR/bin/Debug/net11.0/Fenicia.Module.HR.dll",
                 "--urls",
                 "http://localhost:5018"
             ],
@@ -182,7 +182,7 @@
         },
         {
             "args": [
-                "${workspaceFolder}/Src/APIs/Fenicia.Module.PerformanceEvaluation/bin/Debug/net10.0/Fenicia.Module.PerformanceEvaluation.dll",
+                "${workspaceFolder}/Src/APIs/Fenicia.Module.PerformanceEvaluation/bin/Debug/net11.0/Fenicia.Module.PerformanceEvaluation.dll",
                 "--urls",
                 "http://localhost:5020"
             ],
@@ -198,7 +198,7 @@
         },
         {
             "args": [
-                "${workspaceFolder}/Src/APIs/Fenicia.Module.POS/bin/Debug/net10.0/Fenicia.Module.POS.dll",
+                "${workspaceFolder}/Src/APIs/Fenicia.Module.POS/bin/Debug/net11.0/Fenicia.Module.POS.dll",
                 "--urls",
                 "http://localhost:5022"
             ],
@@ -214,7 +214,7 @@
         },
         {
             "args": [
-                "${workspaceFolder}/Src/APIs/Fenicia.Module.Plus/bin/Debug/net10.0/Fenicia.Module.Plus.dll",
+                "${workspaceFolder}/Src/APIs/Fenicia.Module.Plus/bin/Debug/net11.0/Fenicia.Module.Plus.dll",
                 "--urls",
                 "http://localhost:5024"
             ],
@@ -230,7 +230,7 @@
         },
         {
             "args": [
-                "${workspaceFolder}/Src/APIs/Fenicia.Module.SocialNetwork/bin/Debug/net10.0/Fenicia.Module.SocialNetwork.dll",
+                "${workspaceFolder}/Src/APIs/Fenicia.Module.SocialNetwork/bin/Debug/net11.0/Fenicia.Module.SocialNetwork.dll",
                 "--urls",
                 "http://localhost:5026"
             ],

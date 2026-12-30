@@ -1,6 +1,7 @@
 using Fenicia.Common;
-using Fenicia.Common.DTOs.Auth.Module;
+using Fenicia.Common.DTOs.Auth.Modules;
 using Fenicia.Common.Enums.Auth;
+using Fenicia.Common.Data.Models.Auth;
 
 namespace Fenicia.Auth.Domains.Module.Interfaces;
 
@@ -24,11 +25,13 @@ public interface IModuleService
     /// </summary>
     /// <param name="companyId">The unique identifier (ID) of the company.</param>
     /// <param name="userId">The unique identifier (ID) of the user.</param>
+    /// <param name="companySubscriptions">The company's active subscriptions.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>A task representing the asynchronous operation.</returns>
     Task<IEnumerable<ModuleByUserResponse>> GetUserModulesAsync(
         Guid companyId,
         Guid userId,
+        IEnumerable<SubscriptionModel> companySubscriptions,
         CancellationToken cancellationToken = default);
 
     /// <summary>

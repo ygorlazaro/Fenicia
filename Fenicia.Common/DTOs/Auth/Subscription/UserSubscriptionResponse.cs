@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using Fenicia.Common.DTOs.Auth.Module;
+using Fenicia.Common.DTOs.Auth.Modules;
 using Fenicia.Common.Enums.Auth;
 
 namespace Fenicia.Common.DTOs.Auth.Subscription;

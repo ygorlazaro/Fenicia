@@ -1,5 +1,5 @@
 using Fenicia.Common.Data.Models.Auth;
-using Fenicia.Common.DTOs.Auth.Module;
+using Fenicia.Common.DTOs.Auth.Modules;
 
 namespace Fenicia.Auth.Domains.Module;
 

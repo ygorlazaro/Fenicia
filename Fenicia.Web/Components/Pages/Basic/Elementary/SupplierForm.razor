@@ -1,3 +1,4 @@
+@namespace Fenicia.Web.Components.Pages.Basic.Elementary
 @inject IHttpClientFactory HttpClientFactory
 
 <MudGrid Spacing="2">
@@ -48,3 +49,11 @@
         <MudTextField @bind-Value="Model.Country" Label="País" Variant="Variant.Outlined" />
     </MudItem>
 </MudGrid>
+
+@code {
+    [Parameter]
+    public SupplierFormModel Model { get; set; } = new();
+
+    [Parameter]
+    public IReadOnlyList<StateOption> States { get; set; } = [];
+}

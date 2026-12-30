@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <AssemblyName>Fenicia.Common.API</AssemblyName>
@@ -9,28 +9,29 @@
         <AnalysisMode>all</AnalysisMode>
         <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <NoWarn>$(NoWarn);CA1062;CA1305;CA1307;CA1873;CA1848;CA2007;CA1724</NoWarn>
     </PropertyGroup>
     <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <PackageReference Include="AspNetCoreRateLimit" Version="5.0.0"/>
-    <PackageReference Include="EFCore.NamingConventions" Version="10.0.1"/>
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.4"/>
-    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3"/>
-    <PackageReference Include="Scalar.AspNetCore" Version="2.17.1"/>
+    <PackageReference Include="AspNetCoreRateLimit" Version="5.0.0" />
+    <PackageReference Include="EFCore.NamingConventions" Version="11.0.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" />
+    <PackageReference Include="Scalar.AspNetCore" Version="3.6.0" />
 
-        <PackageReference Include="Serilog.AspNetCore" Version="10.0.0"/>
-        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.11"/>
-        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.11"/>
-        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.11"/>
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.11">
+        <PackageReference Include="Serilog.AspNetCore" Version="11.0.1" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.1" />
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.1" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1">
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="NWebsec.AspNetCore.Middleware" Version="3.0.0"/>
+        <PackageReference Include="NWebsec.AspNetCore.Middleware" Version="3.0.0" />
 
 
-        <PackageReference Include="Serilog.Enrichers.Context" Version="4.6.5"/>
-        <PackageReference Include="Serilog.Enrichers.Environment" Version="3.0.1"/>
-        <PackageReference Include="StackExchange.Redis" Version="3.1.31"/>
+        <PackageReference Include="Serilog.Enrichers.Context" Version="4.6.5" />
+        <PackageReference Include="Serilog.Enrichers.Environment" Version="3.0.1" />
+        <PackageReference Include="StackExchange.Redis" Version="3.6.0" />
 
     </ItemGroup>
     <ItemGroup>
@@ -41,7 +42,7 @@
         </Content>
     </ItemGroup>
     <ItemGroup>
-        <ProjectReference Include="..\Fenicia.Common.Data\Fenicia.Common.Data.csproj"/>
-        <ProjectReference Include="..\Fenicia.Common\Fenicia.Common.csproj"/>
+        <ProjectReference Include="..\Fenicia.Common.Data\Fenicia.Common.Data.csproj" />
+        <ProjectReference Include="..\Fenicia.Common\Fenicia.Common.csproj" />
     </ItemGroup>
 </Project>

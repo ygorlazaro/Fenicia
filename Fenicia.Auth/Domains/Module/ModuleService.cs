@@ -1,9 +1,9 @@
 using Fenicia.Auth.Domains.Module.Interfaces;
-using Fenicia.Auth.Domains.Subscription.Interfaces;
 using Fenicia.Auth.Domains.UserRole.Interfaces;
 using Fenicia.Common;
-using Fenicia.Common.DTOs.Auth.Module;
+using Fenicia.Common.DTOs.Auth.Modules;
 using Fenicia.Common.Enums.Auth;
+using Fenicia.Common.Data.Models.Auth;
 
 namespace Fenicia.Auth.Domains.Module;
 
@@ -12,11 +12,9 @@ namespace Fenicia.Auth.Domains.Module;
 /// </summary>
 /// <param name="repository">The module repository.</param>
 /// <param name="userRoleService">The user role service.</param>
-/// <param name="subscriptionService">The subscription service.</param>
 public sealed class ModuleService(
     IModuleRepository repository,
-    IUserRoleService userRoleService,
-    ISubscriptionService subscriptionService) : IModuleService
+    IUserRoleService userRoleService) : IModuleService
 {
     /// <summary>
     /// Retrieves a paginated list of all active modules, mapping them to ModuleResponse DTOs.
@@ -43,11 +41,13 @@ public sealed class ModuleService(
     /// </summary>
     /// <param name="companyId">The company ID.</param>
     /// <param name="userId">The user ID.</param>
+    /// <param name="companySubscriptions">The company's active subscriptions.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>The list of modules available to the user.</returns>
     public async Task<IEnumerable<ModuleByUserResponse>> GetUserModulesAsync(
         Guid companyId,
         Guid userId,
+        IEnumerable<SubscriptionModel> companySubscriptions,
         CancellationToken cancellationToken = default)
     {
         var userRole = await userRoleService.GetUserRoleAsync(userId, companyId, cancellationToken);
@@ -56,9 +56,6 @@ public sealed class ModuleService(
         {
             return [];
         }
-
-        var companySubscriptions =
-            await subscriptionService.GetActiveSubscriptionsByCompanyAsync(companyId, cancellationToken);
 
         var moduleIds = new HashSet<Guid>();
 

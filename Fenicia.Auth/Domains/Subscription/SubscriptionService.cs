@@ -19,7 +19,7 @@ public class SubscriptionService(
     ISubscriptionRepository repository,
     IUserService userService,
     IUserRoleService userRoleService,
-    IModuleService moduleService) : ISubscriptionService
+    Lazy<IModuleService> moduleService) : ISubscriptionService
 {
     /// <summary>
     /// Gets the user profile with companies and subscriptions.
@@ -47,7 +47,7 @@ public class SubscriptionService(
 
         foreach (var subscription in subscriptions)
         {
-            var modules = await moduleService.GetActiveModulesForSubscriptionAsync(subscription.Id, cancellationToken);
+            var modules = await moduleService.Value.GetActiveModulesForSubscriptionAsync(subscription.Id, cancellationToken);
 
             var subscriptionResponse = MapToUserSubscriptionResponse(subscription);
             subscriptionResponse.Modules = [.. modules];

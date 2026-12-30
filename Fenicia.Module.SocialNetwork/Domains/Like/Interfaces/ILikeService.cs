@@ -1,4 +1,4 @@
-using Fenicia.Common.DTOs.SocialNetwork.Like;
+using Fenicia.Common.DTOs.SocialNetwork.Likes;
 
 /// <summary>
 /// Fenicia.Module.SocialNetwork/Domains/Like/Interfaces/ILikeService.cs implementation.

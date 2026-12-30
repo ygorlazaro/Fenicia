@@ -48,7 +48,6 @@ Fenicia.sln
 ├── Fenicia.Module.Projects/             # Project management module
 ├── Fenicia.Module.SocialNetwork/        # Social network features module
 ├── Fenicia.Web/                         # Blazor Server frontend (MudBlazor components)
-└── Fenicia.Web.E2ETests/                # End-to-end tests
 ```
 
 > **Note**: This repository is the lowercase-named `fenicia` folder (monorepo). The capitalized `Fenicia` directory was a stale Seq logging data volume and has been removed.

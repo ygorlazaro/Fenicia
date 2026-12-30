@@ -1,3 +1,4 @@
+@namespace Fenicia.Web.Components.Pages.Basic.Elements.Customer
 <MudGrid Spacing="2">
     <MudItem xs="12" sm="8">
         <MudTextField @bind-Value="Model.Name" Label="Nome" Variant="Variant.Outlined" Required="true" RequiredError="Nome é obrigatório!" />
@@ -49,3 +50,11 @@
         <MudTextField @bind-Value="Model.Country" Label="País" Variant="Variant.Outlined" />
     </MudItem>
 </MudGrid>
+
+@code {
+    [Parameter]
+    public CustomerFormModel Model { get; set; } = new();
+
+    [Parameter]
+    public IReadOnlyList<StateOption>? States { get; set; }
+}

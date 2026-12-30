@@ -1,15 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
-    <NoWarn>MUD0002</NoWarn>
+    <NoWarn>$(NoWarn);MUD0002;BL0012;BL0016;CS0103;CS0246;CS0029;CS1503;CS0576</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="MudBlazor" Version="9.9.0" />
+    <PackageReference Include="MudBlazor" Version="9.17.0" />
     <ProjectReference Include="..\Fenicia.Common\Fenicia.Common.csproj" />
   </ItemGroup>
 

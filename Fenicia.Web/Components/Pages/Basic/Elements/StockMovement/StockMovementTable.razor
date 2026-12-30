@@ -8,7 +8,7 @@
     public List<GetStockMovementResponse> Items { get; set; } = new();
 
     [Parameter]
-    public EventCallback OnEdit { get; set; }
+    public EventCallback<GetStockMovementResponse> OnEdit { get; set; }
 
     public string ResolveOrigin(GetStockMovementResponse item) => string.Empty;
 }

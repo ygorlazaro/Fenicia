@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Globalization;
 
 namespace Fenicia.Common;
 
@@ -35,8 +36,8 @@ public sealed class CnpjAttribute : ValidationAttribute
         var firstCheckDigit = CalculateCheckDigit(cnpj[..12], _cnpjWeightsFirst);
         var secondCheckDigit = CalculateCheckDigit(cnpj[..13], _cnpjWeightsSecond);
 
-        var firstDigit = cnpj[12].ToString();
-        var secondDigit = cnpj[13].ToString();
+        var firstDigit = cnpj[12].ToString(CultureInfo.InvariantCulture);
+        var secondDigit = cnpj[13].ToString(CultureInfo.InvariantCulture);
 
         return firstCheckDigit == firstDigit && secondCheckDigit == secondDigit
             ? ValidationResult.Success
@@ -50,9 +51,9 @@ public sealed class CnpjAttribute : ValidationAttribute
 
     private static string CalculateCheckDigit(string baseNumber, int[] weights)
     {
-        var sum = baseNumber.Select((c, i) => int.Parse(c.ToString()) * weights[i]).Sum();
+        var sum = baseNumber.Select((c, i) => int.Parse(c.ToString(CultureInfo.InvariantCulture), CultureInfo.InvariantCulture) * weights[i]).Sum();
         var remainder = sum % 11;
         var digit = remainder < 2 ? 0 : 11 - remainder;
-        return digit.ToString();
+        return digit.ToString(CultureInfo.InvariantCulture);
     }
 }

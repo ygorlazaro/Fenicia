@@ -1,15 +1,17 @@
-using System.Net.Mime;
 using Fenicia.Auth.Domains.Module.Interfaces;
 using Fenicia.Auth.Domains.User.Interfaces;
 using Fenicia.Common;
 using Fenicia.Auth.Domains.UserRole.Interfaces;
 using Fenicia.Common.API;
-using Fenicia.Common.DTOs.Auth.Module;
+using Fenicia.Common.DTOs.Auth.Modules;
 using Fenicia.Common.DTOs.Auth.User;
 using Fenicia.Common.Exceptions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SubscriptionModel = Fenicia.Common.Data.Models.Auth.SubscriptionModel;
+using Fenicia.Auth.Domains.Subscription.Interfaces;
 using UserCompanyResponse = Fenicia.Common.DTOs.Auth.UserRole.UserCompanyResponse;
+using System.Net.Mime;
 
 namespace Fenicia.Auth.Domains.User;
 
@@ -21,7 +23,7 @@ namespace Fenicia.Auth.Domains.User;
 [ApiController]
 [Produces(MediaTypeNames.Application.Json)]
 [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-public class UserController(IUserService userService, IModuleService moduleService, IUserRoleService userRoleService) : ControllerBase
+public class UserController(IUserService userService, IModuleService moduleService, IUserRoleService userRoleService, ISubscriptionRepository subscriptionRepository) : ControllerBase
 {
     /// <summary>
     /// Gets modules for a specific user and company.
@@ -50,7 +52,10 @@ public class UserController(IUserService userService, IModuleService moduleServi
             await userService.EnsureCanAccessUserAsync(userId, id, headers.CompanyId, cancellationToken);
 
             var companyId = headers.CompanyId;
-            var response = await moduleService.GetUserModulesAsync(companyId, id, cancellationToken);
+
+            var companySubscriptions = await subscriptionRepository.GetActiveSubscriptionsByCompanyAsync(companyId, cancellationToken);
+
+            var response = await moduleService.GetUserModulesAsync(companyId, id, companySubscriptions, cancellationToken);
 
             return Ok(response);
         }

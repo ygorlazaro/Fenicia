@@ -1,6 +1,6 @@
 using Fenicia.Common.Data.Models.SocialNetwork;
 using Fenicia.Common.DTOs.SocialNetwork.Feed;
-using Fenicia.Common.DTOs.SocialNetwork.Like;
+using Fenicia.Common.DTOs.SocialNetwork.Likes;
 using Fenicia.Module.SocialNetwork.Domains.Feed.Interfaces;
 using Fenicia.Module.SocialNetwork.Domains.Like.Interfaces;
 using Microsoft.EntityFrameworkCore;

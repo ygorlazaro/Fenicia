@@ -1,4 +1,4 @@
-@using Position = MudBlazor.Position
+@using MudPosition = MudBlazor.Position
 using Fenicia.Common.DTOs.Basic.Inventory;
 @code {
     [Parameter]
@@ -8,7 +8,7 @@ using Fenicia.Common.DTOs.Basic.Inventory;
     public List<ChartSeries<double>> Series { get; set; } = new();
 
     [Parameter]
-    public ChartOptions Options { get; set; } = new();
+    public BarChartOptions Options { get; set; } = new();
 
     [Parameter]
     public int ZeroMovementDays { get; set; }
@@ -27,7 +27,7 @@ using Fenicia.Common.DTOs.Basic.Inventory;
             else
             {
                 <MudChart T="double" ChartType="ChartType.Bar" ChartSeries="@Series" ChartLabels="@Labels"
-                          ChartOptions="@Options" LegendPosition="Position.Left" Width="100%" Height="320px" />
+                          ChartOptions="@Options" LegendPosition="MudPosition.Left" Width="100%" Height="320px" />
             }
         </MudPaper>
     </MudItem>
@@ -41,7 +41,7 @@ using Fenicia.Common.DTOs.Basic.Inventory;
             else
             {
                 <MudChart T="double" ChartType="ChartType.Bar" ChartSeries="@Series" ChartLabels="@Labels"
-                          ChartOptions="@Options" LegendPosition="Position.Left" Width="100%" Height="320px" />
+                          ChartOptions="@Options" LegendPosition="MudPosition.Left" Width="100%" Height="320px" />
             }
         </MudPaper>
     </MudItem>

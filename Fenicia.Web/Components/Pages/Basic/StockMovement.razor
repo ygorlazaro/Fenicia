@@ -6,6 +6,11 @@
 @inject ICompanyContextService CompanyContext
 @using Fenicia.Web.Components.Pages.Basic.Elementary
 @using Fenicia.Common.Enums.Basic
+@using Fenicia.Common.DTOs.Basic.Product
+@using Fenicia.Common.DTOs.Basic.Customer
+@using Fenicia.Common.DTOs.Basic.Supplier
+@using Fenicia.Common.DTOs.Basic.Employee
+@using Fenicia.Common.DTOs.Basic.StockMovement
 
 <MainLayout>
     <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-2">
@@ -14,7 +19,7 @@
 
             <StockMovementFilters SearchText="searchText" SearchTextChanged="OnSearchTextChanged" StartDate="startDate"
                                   StartDateChanged="OnStartDateChanged" EndDate="endDate" EndDateChanged="OnEndDateChanged"
-                                  TypeFilter="typeFilter" TypeFilterChanged="OnTypeFilterChanged" Loading="loading"
+                                  Filter="typeFilter" FilterChanged="OnTypeFilterChanged" Loading="loading"
                                   OnFilter="LoadMovementsAsync" />
 
             <StockMovementKpiCards Kpi="kpi" />
@@ -38,7 +43,7 @@
 
     private DateTime? startDate = DateTime.Today.AddDays(-30);
     private DateTime? endDate = DateTime.Today.AddDays(1);
-    private TypeFilter typeFilter = TypeFilter.All;
+    private string typeFilter = "All";
     private string? searchText;
 
     private bool loading = true;
@@ -49,10 +54,10 @@
     private List<GetStockMovementResponse> movements = [];
     private StockMovementKpi kpi = new();
 
-    private List<DatasourceItem> products = [];
-    private List<DatasourceItem> customers = [];
-    private List<DatasourceItem> suppliers = [];
-    private List<DatasourceItem> employees = [];
+    private List<ProductResponse> products = [];
+    private List<CustomerResponse> customers = [];
+    private List<GetAllSupplierResponse> suppliers = [];
+    private List<EmployeeResponse> employees = [];
 
     private MovementFormModel form = new();
 
@@ -76,23 +81,35 @@
             var suppliersTask = client.GetAsync("datasource/supplier");
             var employeesTask = client.GetAsync("datasource/employee");
             await Task.WhenAll(productsTask, customersTask, suppliersTask, employeesTask);
-            products = await ReadDatasourceAsync(productsTask);
-            customers = await ReadDatasourceAsync(customersTask);
-            suppliers = await ReadDatasourceAsync(suppliersTask);
-            employees = await ReadDatasourceAsync(employeesTask);
+            
+            if (productsTask.Result.IsSuccessStatusCode)
+            {
+                var body = await productsTask.Result.Content.ReadAsStringAsync();
+                products = JsonSerializer.Deserialize<List<ProductResponse>>(body, JsonOptions) ?? [];
+            }
+            
+            if (customersTask.Result.IsSuccessStatusCode)
+            {
+                var body = await customersTask.Result.Content.ReadAsStringAsync();
+                customers = JsonSerializer.Deserialize<List<CustomerResponse>>(body, JsonOptions) ?? [];
+            }
+            
+            if (suppliersTask.Result.IsSuccessStatusCode)
+            {
+                var body = await suppliersTask.Result.Content.ReadAsStringAsync();
+                suppliers = JsonSerializer.Deserialize<List<GetAllSupplierResponse>>(body, JsonOptions) ?? [];
+            }
+            
+            if (employeesTask.Result.IsSuccessStatusCode)
+            {
+                var body = await employeesTask.Result.Content.ReadAsStringAsync();
+                employees = JsonSerializer.Deserialize<List<EmployeeResponse>>(body, JsonOptions) ?? [];
+            }
         }
         catch (Exception ex)
         {
             Snackbar.Add($"Erro ao carregar opções: {ex.Message}", Severity.Error);
         }
-    }
-
-    private static async Task<List<DatasourceItem>> ReadDatasourceAsync(Task<HttpResponseMessage> task)
-    {
-        var response = await task;
-        if (!response.IsSuccessStatusCode) return [];
-        var body = await response.Content.ReadAsStringAsync();
-        return JsonSerializer.Deserialize<List<DatasourceItem>>(body, JsonOptions) ?? [];
     }
 
     private async Task LoadMovementsAsync()
@@ -104,7 +121,7 @@
             var query = new List<string>();
             if (startDate.HasValue) query.Add($"startDate={startDate.Value:yyyy-MM-dd}");
             if (endDate.HasValue) query.Add($"endDate={endDate.Value:yyyy-MM-dd}");
-            if (typeFilter != TypeFilter.All) query.Add($"type={MapType(typeFilter)}");
+            if (typeFilter != "All") query.Add($"type={typeFilter}");
             query.Add("page=1");
             query.Add("perPage=200");
             if (!string.IsNullOrWhiteSpace(searchText)) query.Add($"query={Uri.EscapeDataString(searchText)}");
@@ -151,13 +168,6 @@
         }
         return client;
     }
-
-    private static EnumStockMovementType MapType(TypeFilter filter) => filter switch
-    {
-        TypeFilter.In => EnumStockMovementType.In,
-        TypeFilter.Out => EnumStockMovementType.Out,
-        _ => EnumStockMovementType.None
-    };
 
     private void ComputeKpi()
     {
@@ -308,7 +318,7 @@
         endDate = value;
     }
 
-    private void OnTypeFilterChanged(TypeFilter value)
+    private void OnTypeFilterChanged(string value)
     {
         typeFilter = value;
     }

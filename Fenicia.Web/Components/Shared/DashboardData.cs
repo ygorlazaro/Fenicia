@@ -1,8 +1,10 @@
+using Fenicia.Common.DTOs.Basic.Inventory;
+
 namespace Fenicia.Web.Components.Shared;
 
 public class DashboardData
 {
-    public List<LowStockItem> LowStockItems { get; set; } = [];
+    public List<InventoryDetailResponse> LowStockItems { get; set; } = [];
 
     public int TotalCustomers { get; set; }
 

@@ -1,4 +1,5 @@
-﻿<Router AppAssembly="typeof(Program).Assembly" NotFoundPage="typeof(Pages.NotFound)">
+﻿@using Fenicia.Web.Components.Pages
+<Router AppAssembly="typeof(Program).Assembly" NotFoundPage="typeof(NotFound)">
     <Found Context="routeData">
         <MudThemeProvider Theme="@FeniciaTheme.Current" />
         <MudDialogProvider />

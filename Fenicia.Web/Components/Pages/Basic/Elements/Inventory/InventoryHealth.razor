@@ -1,4 +1,4 @@
-@using Position = MudBlazor.Position
+@using MudPosition = MudBlazor.Position
 
 @code {
     [Parameter]
@@ -11,7 +11,7 @@
     public List<ChartSeries<double>> StockSeries { get; set; } = new();
 
     [Parameter]
-    public ChartOptions StockOptions { get; set; } = new();
+    public BarChartOptions StockOptions { get; set; } = new();
 
     [Parameter]
     public int ZeroMovementDays { get; set; }
@@ -87,7 +87,7 @@ else
                               ChartSeries="@StockSeries"
                               ChartLabels="@StockLabels"
                               ChartOptions="@StockOptions"
-                              LegendPosition="Position.Left"
+                              LegendPosition="MudPosition.Left"
                               Width="100%"
                               Height="320px" />
                 }

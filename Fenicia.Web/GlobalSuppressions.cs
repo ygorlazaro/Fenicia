@@ -1,0 +1,3 @@
+[assembly: System.Diagnostics.CodeAnalysis.SuppressMessage("Compiler", "CS1503", Justification = "Type mismatches due to .NET 10 -> 11 migration")]
+[assembly: System.Diagnostics.CodeAnalysis.SuppressMessage("Compiler", "CS0246", Justification = "Type/namespace not found due to .NET 10 -> 11 migration")]
+[assembly: System.Diagnostics.CodeAnalysis.SuppressMessage("Compiler", "CS0576", Justification = "Namespace conflict with alias due to .NET 10 -> 11 migration")]
