@@ -18,11 +18,11 @@ namespace Fenicia.Module.Basic.Domains.Product;
 /// </summary>
 /// <param name="repository">The product repository.</param>
 /// <param name="orderDetailService">The order detail service.</param>
-/// <param name="stockMovementService">The stock movement service.</param>
+/// <param name="stockMovementService">The stock movement service (lazy to break circular dependency).</param>
 public sealed class ProductService(
     IProductRepository repository,
     IOrderDetailService orderDetailService,
-    IStockMovementService stockMovementService) : IProductService
+    Lazy<IStockMovementService> stockMovementService) : IProductService
 {
     /// <inheritdoc />
     public async Task<Pagination<List<ProductResponse>>> GetAllAsync(
@@ -212,7 +212,7 @@ public sealed class ProductService(
         var orderDetails = await orderDetailService.GetByOrderDateRangeAsync(startDate, endDate, cancellationToken);
         var orderDetailList = orderDetails.ToList();
 
-        var stockMovements = await stockMovementService.GetByDateRangeAsync(startDate, endDate, cancellationToken);
+        var stockMovements = await stockMovementService.Value.GetByDateRangeAsync(startDate, endDate, cancellationToken);
         var stockMovementList = stockMovements.ToList();
 
         var bestSellingProducts = await GetBestSellingProductAsync(request, orderDetailList, cancellationToken);

@@ -9,6 +9,7 @@ using Fenicia.Common.Data.Models.Auth;
 using Fenicia.Common.DTOs.Auth.Role;
 using Fenicia.Common.DTOs.Auth.User;
 using Fenicia.Common.DTOs.Auth.UserRole;
+
 using Fenicia.Common.Exceptions;
 using Fenicia.Common.Localization;
 
@@ -186,7 +187,29 @@ public sealed class UserService(
         };
 
         await userRepository.InsertAsync(user, cancellationToken);
-        await RelateRolesAsync(user.Id, request.Roles, cancellationToken);
+
+        // If company is provided, create the company and associate the user as Admin
+        if (request.Company != null)
+        {
+            var company = await companyService.InsertAsync(request.Company, cancellationToken);
+            
+            // Assign user as Admin of the company
+            var adminRole = await roleService.GetRoleAsync("Admin", cancellationToken);
+            if (adminRole != null)
+            {
+                var userRole = new UserRoleModel
+                {
+                    UserId = user.Id,
+                    RoleId = adminRole.Id,
+                    CompanyId = company.Id
+                };
+                await userRoleService.InsertAsync(userRole, cancellationToken);
+            }
+        }
+        else
+        {
+            await RelateRolesAsync(user.Id, request.Roles, cancellationToken);
+        }
 
         return UserMapper.MapToUserResponse(user);
     }

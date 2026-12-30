@@ -214,6 +214,8 @@ internal static partial class DbInitializer
         var random = new Random();
         var now = DateTime.UtcNow;
 
+        var companyId = context.AuthCompanies.Select(x => x.Id).FirstOrDefault();
+
         for (var i = 1; i <= 80; i++)
         {
             var date = now.AddDays(-(random.NextDouble() * 365));
@@ -224,6 +226,8 @@ internal static partial class DbInitializer
                 Description = $"Descrição da notificação {i}",
                 Date = date,
                 ImageUrl = i % 3 == 0 ? $"https://picsum.photos/seed/notif-{i}/100/100" : null,
+                Read = i % 2 == 0,
+                CompanyId = companyId,
                 Created = now.AddDays(-random.NextDouble() * 365),
                 Updated = now.AddDays(-random.NextDouble() * 30)
             };

@@ -91,7 +91,7 @@
             if (response.IsSuccessStatusCode)
             {
                 var tokenData = System.Text.Json.JsonSerializer.Deserialize<TokenResponse>(body, new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-                Console.WriteLine("[Login] tokenData: " + (tokenData == null ? "null" : "not null"));
+                Console.WriteLine("[Login] tokenData: " + (tokenData == null ? "null" : "not null") + ", AccessToken: " + (tokenData?.AccessToken ?? "null"));
                 if (tokenData != null && !string.IsNullOrEmpty(tokenData.AccessToken))
                 {
                     await AuthState.SetTokenAsync(tokenData.AccessToken, 60 * 60 * 3);
@@ -142,9 +142,26 @@
 
     private class TokenResponse
     {
+        [System.Text.Json.Serialization.JsonPropertyName("token")]
         public string AccessToken { get; set; } = string.Empty;
+        
+        [System.Text.Json.Serialization.JsonPropertyName("refreshToken")]
         public string RefreshToken { get; set; } = string.Empty;
-        public UserResponse User { get; set; } = new();
+        
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
+        public string UserId { get; set; } = string.Empty;
+        
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
+        public string Name { get; set; } = string.Empty;
+        
+        [System.Text.Json.Serialization.JsonPropertyName("email")]
+        public string Email { get; set; } = string.Empty;
+        
+        [System.Text.Json.Serialization.JsonPropertyName("companyId")]
+        public string CompanyId { get; set; } = string.Empty;
+        
+        [System.Text.Json.Serialization.JsonPropertyName("roles")]
+        public List<string> Roles { get; set; } = new();
     }
 
     private class UserResponse

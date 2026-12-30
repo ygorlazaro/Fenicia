@@ -22,8 +22,11 @@ public static class FeniciaDatabaseExtensions
         }
 
         builder.Services.AddDbContext<TContext>(o =>
-            o.UseNpgsql(connectionString, b => b.MigrationsAssembly(migrationAssembly)).EnableSensitiveDataLogging()
-                .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking).UseSnakeCaseNamingConvention());
+            o.UseNpgsql(connectionString, b => b.MigrationsAssembly(migrationAssembly)
+                .MigrationsHistoryTable("__EFMigrationsHistory", "public"))
+            .EnableSensitiveDataLogging()
+            .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)
+            .UseSnakeCaseNamingConvention());
 
         builder.Services.AddScoped<DbContext>(sp => sp.GetRequiredService<TContext>());
 

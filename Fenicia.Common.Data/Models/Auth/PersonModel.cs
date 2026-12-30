@@ -4,7 +4,7 @@ using Fenicia.Common.Data.Models.Basic;
 
 namespace Fenicia.Common.Data.Models.Auth;
 
-[Table("people", Schema = "auth")]
+[Table("people", Schema = "basic")]
 public sealed class PersonModel : BaseCompanyModel
 {
     [Required]

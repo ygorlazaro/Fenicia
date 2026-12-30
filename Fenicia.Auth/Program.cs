@@ -99,6 +99,7 @@ internal static class Program
                 builder.Services.AddScoped<IUserRoleService, UserRoleService>();
                 builder.Services.AddScoped<IRoleService, RoleService>();
                 builder.Services.AddScoped<IModuleService, ModuleService>();
+                builder.Services.AddScoped<Lazy<IModuleService>>(sp => new Lazy<IModuleService>(() => sp.GetRequiredService<IModuleService>()));
                 builder.Services.AddScoped<IRefreshTokenService, RefreshTokenService>();
                 builder.Services.AddScoped<ITokenService, TokenService>();
                 builder.Services.AddScoped<IRegisterService, RegisterService>();

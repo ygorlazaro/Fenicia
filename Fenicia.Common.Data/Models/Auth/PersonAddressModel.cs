@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Fenicia.Common.Data.Models.Auth;
 
-[Table("person_addresses", Schema = "auth")]
+[Table("person_addresses", Schema = "basic")]
 public sealed class PersonAddressModel : BaseCompanyModel
 {
     public Guid PersonId { get; init; }
